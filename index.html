@@ -210,15 +210,8 @@
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
     }
-    #celebrationBanner h2 {
-      margin: 0 0 6px;
-      font-size: 24px;
-    }
-    #celebrationBanner p {
-      margin: 0;
-      font-size: 14px;
-      opacity: 0.95;
-    }
+    #celebrationBanner h2 { margin: 0 0 6px; font-size: 24px; }
+    #celebrationBanner p { margin: 0; font-size: 14px; opacity: 0.95; }
   </style>
 </head>
 <body>
@@ -260,23 +253,23 @@
 
       <label class="habit-item">
         <span>Brahmacharya</span>
-        <input type="checkbox" id="chkBrahmacharya">
+        <input type="checkbox" id="chkBrahmacharya" onchange="onHabitToggle()">
       </label>
       <label class="habit-item">
         <span>Early Sleep</span>
-        <input type="checkbox" id="chkEarlySleep">
+        <input type="checkbox" id="chkEarlySleep" onchange="onHabitToggle()">
       </label>
       <label class="habit-item">
         <span>Early Wake</span>
-        <input type="checkbox" id="chkEarlyWake">
+        <input type="checkbox" id="chkEarlyWake" onchange="onHabitToggle()">
       </label>
       <label class="habit-item">
         <span>No Nail Biting</span>
-        <input type="checkbox" id="chkNoNailBiting">
+        <input type="checkbox" id="chkNoNailBiting" onchange="onHabitToggle()">
       </label>
 
       <textarea id="txtReflection" placeholder="Reflections of the day..."></textarea>
-      <button class="btn-save" id="btnSave" onclick="saveCurrentDay()">Save Progress</button>
+      <button class="btn-save" id="btnSave" onclick="saveCurrentDay(false)">Save Progress</button>
     </div>
 
     <!-- Select Day Grid -->
@@ -303,7 +296,7 @@
 
   <script>
     // Replace with your deployed Google Apps Script Web App URL
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
+    const WEB_APP_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
     let allData = [];
     let selectedDay = 1;
@@ -334,16 +327,17 @@
     }
 
     async function loadData() {
+      allData = buildEmptyData();
       if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
         document.getElementById("syncStatus").textContent = "Set Web App URL";
-        allData = buildEmptyData();
         renderAll();
         return;
       }
 
       try {
         document.getElementById("syncStatus").textContent = "Syncing...";
-        const res = await fetch(WEB_APP_URL);
+        // Add timestamp to prevent browser caching old Sheet values
+        const res = await fetch(WEB_APP_URL + "?t=" + Date.now());
         const json = await res.json();
 
         if (Array.isArray(json)) {
@@ -351,11 +345,9 @@
           document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
         } else {
           document.getElementById("saveMessage").textContent = "Invalid server response";
-          allData = buildEmptyData();
         }
       } catch (err) {
         document.getElementById("saveMessage").textContent = "Error: " + err.message;
-        allData = buildEmptyData();
       }
       renderAll();
     }
@@ -369,7 +361,8 @@
         earlySleep: false,
         earlyWake: false,
         noNailBiting: false,
-        reflection: ""
+        reflection: "",
+        updatedAt: ""
       };
     }
 
@@ -403,7 +396,7 @@
 
         if (doneCount === 4) {
           btn.classList.add("day-completed");
-        } else if (doneCount === 0 && !rec.reflection && !rec.updatedAt) {
+        } else if (doneCount === 0 && !rec.reflection) {
           btn.classList.add("day-pending");
         } else {
           btn.classList.add("day-missed");
@@ -472,7 +465,6 @@
       renderStatsAndWeeks();
     }
 
-    // Celebration confetti boom + popup banner
     function triggerCelebration(dayNum) {
       const banner = document.getElementById("celebrationBanner");
       document.getElementById("celebrationText").textContent =
@@ -507,7 +499,7 @@
         particles.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.35; // gravity
+          p.vy += 0.35;
           p.rotation += p.rotSpeed;
           p.alpha -= 0.012;
 
@@ -520,16 +512,18 @@
           ctx.restore();
         });
         frame++;
-        if (frame < 95) {
-          requestAnimationFrame(animate);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        if (frame < 95) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       animate();
     }
 
-    async function saveCurrentDay() {
+    // Real-time update immediately when any checkbox is ticked or unticked
+    function onHabitToggle() {
+      saveCurrentDay(true);
+    }
+
+    async function saveCurrentDay(isAutoToggle) {
       const payload = {
         day: selectedDay,
         brahmacharya: document.getElementById("chkBrahmacharya").checked,
@@ -542,25 +536,24 @@
 
       const doneCount = countCompletedHabits(payload);
 
-      // Update UI immediately so solid green & stats appear right away
+      // Update UI immediately (no waiting for server)
       const idx = allData.findIndex(d => Number(d.day) === Number(selectedDay));
-      if (idx !== -1) {
-        allData[idx] = payload;
-      } else {
-        allData.push(payload);
-      }
-      renderAll();
+      if (idx !== -1) allData[idx] = payload;
+      else allData.push(payload);
 
-      // Trigger celebration boom when all 4 tasks are completed
+      renderGrid();
+      renderStatsAndWeeks();
+
+      // Celebrate when reaching 4/4
       if (doneCount === 4) {
         triggerCelebration(selectedDay);
       }
 
       const msgEl = document.getElementById("saveMessage");
-      msgEl.textContent = "Saving...";
+      msgEl.textContent = isAutoToggle ? "Auto-saving..." : "Saving...";
 
-      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-        msgEl.textContent = "Saved locally (add Web App URL to sync)";
+      if (WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec")) {
+        msgEl.textContent = "Updated locally (set Web App URL)";
         return;
       }
 

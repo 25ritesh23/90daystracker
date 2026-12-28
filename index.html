@@ -261,6 +261,8 @@
   </div>
 
   <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
+
     let allData = [];
     let selectedDay = 1;
     let chartInstance = null;
@@ -284,8 +286,9 @@
     });
 
     function fetchLatestData(isFirstLoad) {
-      google.script.run
-        .withSuccessHandler(function(data) {
+      fetch(API_URL + '?action=getAllDays')
+        .then(res => res.json())
+        .then(function(data) {
           const newHash = JSON.stringify(data);
           const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
           document.getElementById('liveStatus').textContent = 'Live Sync • ' + nowTime;
@@ -309,10 +312,9 @@
             updateDashboard();
           }
         })
-        .withFailureHandler(function() {
+        .catch(function() {
           document.getElementById('liveStatus').textContent = 'Sync retrying...';
-        })
-        .getAllDays();
+        });
     }
 
     function renderDayPills() {
@@ -361,14 +363,22 @@
       btn.textContent = 'Saving...';
       if (msg) msg.textContent = 'Syncing...';
 
-      const brahmacharya = document.getElementById('brahmacharya').checked;
-      const earlySleep = document.getElementById('earlySleep').checked;
-      const earlyWake = document.getElementById('earlyWake').checked;
-      const noNailBiting = document.getElementById('noNailBiting').checked;
-      const notes = document.getElementById('notes').value;
+      const payload = {
+        action: 'saveDayProgress',
+        day: selectedDay,
+        brahmacharya: document.getElementById('brahmacharya').checked,
+        earlySleep: document.getElementById('earlySleep').checked,
+        earlyWake: document.getElementById('earlyWake').checked,
+        noNailBiting: document.getElementById('noNailBiting').checked,
+        notes: document.getElementById('notes').value
+      };
 
-      google.script.run
-        .withSuccessHandler(function(updated) {
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      })
+        .then(res => res.json())
+        .then(function(updated) {
           const index = allData.findIndex(d => d.day === updated.day);
           if (index !== -1) allData[index] = updated;
           lastHash = JSON.stringify(allData);
@@ -385,14 +395,13 @@
           const updatedMsg = document.getElementById('saveMsg');
           if (updatedMsg) updatedMsg.textContent = 'Saved live!';
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           btn.disabled = false;
           btn.textContent = 'Save Progress';
           isSaving = false;
           const errMsg = document.getElementById('saveMsg');
           if (errMsg) errMsg.textContent = 'Error: ' + err.message;
-        })
-        .saveDayProgress(selectedDay, brahmacharya, earlySleep, earlyWake, noNailBiting, notes);
+        });
     }
 
     function syncReminder() {
@@ -404,18 +413,21 @@
       btn.textContent = '...';
       status.textContent = '';
 
-      google.script.run
-        .withSuccessHandler(function(msg) {
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'syncCalendarReminder', time: time })
+      })
+        .then(res => res.json())
+        .then(function(msg) {
           btn.disabled = false;
           btn.textContent = 'Sync';
           status.textContent = msg;
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           btn.disabled = false;
           btn.textContent = 'Sync';
           status.textContent = 'Error: ' + err.message;
-        })
-        .syncCalendarReminder(time);
+        });
     }
 
     function renderWeekly() {
@@ -483,11 +495,11 @@
       document.getElementById('streakCount').textContent = streak + ' Days';
     }
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
 
 </body>
 </html>

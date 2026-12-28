@@ -11,8 +11,9 @@
       padding: 16px;
       background: #e8f7fa;
       color: #0f172a;
+      overflow-x: hidden;
     }
-    .container { max-width: 540px; margin: 0 auto; }
+    .container { max-width: 540px; margin: 0 auto; position: relative; z-index: 1; }
 
     /* Header Card */
     .header {
@@ -56,7 +57,7 @@
       margin-bottom: 12px;
     }
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #0284c7; }
-    .status-text { font-size: 12px; color: #475569; }
+    .status-text { font-size: 12px; color: #475569; font-weight: 600; }
 
     /* Habits Checklist */
     .habit-item {
@@ -100,7 +101,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-save:active { opacity: 0.9; }
+    .btn-save:active { opacity: 0.9; transform: scale(0.99); }
 
     /* 90-Day Grid */
     .legend {
@@ -177,9 +178,56 @@
       width: 0%;
       transition: width 0.3s ease;
     }
+
+    /* Celebration Overlay & Confetti */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+    #celebrationBanner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: linear-gradient(135deg, #16a34a, #0ea5b7);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 90%;
+    }
+    #celebrationBanner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #celebrationBanner h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    #celebrationBanner p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="celebrationBanner">
+    <h2>🎉 BOOM! 4/4 Complete! 🎉</h2>
+    <p id="celebrationText">Amazing discipline! Day completed.</p>
+  </div>
+
   <div class="container">
     <!-- Header -->
     <div class="header">
@@ -371,16 +419,11 @@
     }
 
     function renderStatsAndWeeks() {
-      let totalCompletedDays = 0;
       let totalHabitsDone = 0;
       let streak = 0;
 
       for (let i = 1; i <= 90; i++) {
-        const done = countCompletedHabits(getDayRecord(i));
-        totalHabitsDone += done;
-        if (done === 4) {
-          totalCompletedDays++;
-        }
+        totalHabitsDone += countCompletedHabits(getDayRecord(i));
       }
 
       for (let i = 1; i <= 90; i++) {
@@ -395,7 +438,6 @@
       document.getElementById("streakVal").textContent = streak + " Days";
       document.getElementById("completionVal").textContent = completionPct + "%";
 
-      // Weekly progression (13 weeks covering 90 days)
       const weekly = document.getElementById("weeklyContainer");
       weekly.innerHTML = "";
       for (let w = 0; w < 13; w++) {
@@ -430,6 +472,63 @@
       renderStatsAndWeeks();
     }
 
+    // Celebration confetti boom + popup banner
+    function triggerCelebration(dayNum) {
+      const banner = document.getElementById("celebrationBanner");
+      document.getElementById("celebrationText").textContent =
+        "Day " + dayNum + " conquered! All 4 habits completed.";
+      banner.classList.add("show");
+      setTimeout(() => banner.classList.remove("show"), 3200);
+
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#16a34a", "#0ea5b7", "#f59e0b", "#ef4444", "#8b5cf6", "#3b82f6"];
+      const particles = [];
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.7) * 18,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rotation += p.rotSpeed;
+          p.alpha -= 0.012;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(p.alpha, 0);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 95) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
     async function saveCurrentDay() {
       const payload = {
         day: selectedDay,
@@ -441,7 +540,9 @@
         updatedAt: new Date().toISOString()
       };
 
-      // Update local state immediately so UI turns full green right away
+      const doneCount = countCompletedHabits(payload);
+
+      // Update UI immediately so solid green & stats appear right away
       const idx = allData.findIndex(d => Number(d.day) === Number(selectedDay));
       if (idx !== -1) {
         allData[idx] = payload;
@@ -449,6 +550,11 @@
         allData.push(payload);
       }
       renderAll();
+
+      // Trigger celebration boom when all 4 tasks are completed
+      if (doneCount === 4) {
+        triggerCelebration(selectedDay);
+      }
 
       const msgEl = document.getElementById("saveMessage");
       msgEl.textContent = "Saving...";
@@ -465,7 +571,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        msgEl.textContent = "Saved Day " + selectedDay;
+        msgEl.textContent = "Saved Day " + selectedDay + " ✓";
         document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
       } catch (err) {
         msgEl.textContent = "Save failed: " + err.message;

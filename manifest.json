@@ -1,0 +1,15 @@
+{
+  "name": "Brahmacharya & Habit Mastery",
+  "short_name": "90-Day Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d4a5a",
+  "theme_color": "#0d4a5a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4345/4345573.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

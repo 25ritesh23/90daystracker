@@ -1,505 +1,478 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="manifest.json">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>90-Day Brahmacharya & Habit Tracker</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Brahmacharya & Habit Mastery</title>
   <style>
-    :root {
-      --bg: #ecfeff;
-      --card: #ffffff;
-      --primary: #0891b2;
-      --aqua: #06b6d4;
-      --aqua-light: #cffafe;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #a5f3fc;
-      --done: #10b981;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      padding: 10px 14px;
-      gap: 10px;
+      margin: 0;
+      padding: 16px;
+      background: #e8f7fa;
+      color: #0f172a;
     }
+    .container { max-width: 540px; margin: 0 auto; }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--aqua));
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 12px;
+    /* Header Card */
+    .header {
+      background: linear-gradient(135deg, #0ea5b7, #0284c7);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(8, 145, 178, 0.2);
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+      margin-bottom: 14px;
     }
-    .brand h1 { font-size: 1.25rem; line-height: 1.2; }
-    .brand p { font-size: 0.78rem; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background: #4ade80;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 6px #4ade80;
-    }
-
-    .header-stats { display: flex; gap: 12px; }
-    .h-stat {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 6px 14px;
+    .header h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+    .sync-status { font-size: 12px; opacity: 0.9; margin-top: 6px; }
+    .stats { display: flex; gap: 8px; }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.18);
       border-radius: 10px;
+      padding: 8px 10px;
       text-align: center;
+      min-width: 68px;
     }
-    .h-stat span { display: block; font-size: 0.65rem; text-transform: uppercase; opacity: 0.9; }
-    .h-stat strong { font-size: 1.05rem; }
+    .stat-label { font-size: 10px; text-transform: uppercase; opacity: 0.9; }
+    .stat-value { font-size: 15px; font-weight: 700; margin-top: 2px; }
 
-    .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 300px 1fr 270px;
-      gap: 10px;
-      min-height: 0;
+    /* Generic Card */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #bae6fd;
     }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+    .card-header {
       display: flex;
-      flex-direction: column;
-      min-height: 0;
-      box-shadow: 0 2px 6px rgba(6, 182, 212, 0.08);
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
-    .panel h2 {
-      font-size: 0.95rem;
-      color: var(--primary);
+    .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #0284c7; }
+    .status-text { font-size: 12px; color: #475569; }
+
+    /* Habits Checklist */
+    .habit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ecfeff;
+      border: 1px solid #cffafe;
+      padding: 12px 14px;
+      border-radius: 10px;
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .form-group { margin-bottom: 6px; }
-    .form-group label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
       cursor: pointer;
-      padding: 7px 10px;
-      background: #f0fdff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
     }
-    .form-group label:hover { background: var(--aqua-light); }
-    .form-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+    .habit-item span { font-weight: 600; font-size: 14px; }
+    .habit-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
 
     textarea {
       width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 0.8rem;
-      margin-top: 4px;
-      resize: none;
-      height: 58px;
-      background: #f8fafc;
-    }
-
-    .btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .btn:hover { background: #0e7490; }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-
-    .calendar-sync {
-      margin-top: auto;
-      background: #f0fdff;
-      border: 1px solid var(--aqua);
-      padding: 9px;
+      min-height: 70px;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      margin: 6px 0 12px;
+      resize: vertical;
     }
-    .calendar-sync label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .cal-row { display: flex; gap: 6px; }
-    .calendar-sync input[type="time"] {
-      flex: 1;
-      padding: 5px 6px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-    .calendar-sync .btn { margin-top: 0; width: auto; padding: 6px 10px; font-size: 0.75rem; }
-    #syncStatus { font-size: 0.7rem; margin-top: 4px; color: var(--primary); min-height: 14px; }
 
-    .center-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 0;
-    }
-    .chart-panel { flex: 1.15; min-height: 0; }
-    .chart-container { position: relative; flex: 1; width: 100%; min-height: 0; }
-
-    .grid-panel { flex: 1; min-height: 0; }
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(15, 1fr);
-      gap: 4px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-    .day-pill {
-      text-align: center;
-      padding: 5px 0;
-      font-size: 0.72rem;
-      border-radius: 6px;
-      background: #f0fdff;
-      border: 1px solid var(--border);
+    .btn-save {
+      width: 100%;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: 600;
     }
-    .day-pill.done { background: var(--done); color: #fff; border-color: #059669; }
-    .day-pill.partial { background: #fde047; color: #713f12; border-color: #facc15; }
-    .day-pill.active { outline: 2px solid var(--primary); background: var(--aqua-light); color: var(--text); }
+    .btn-save:active { opacity: 0.9; }
 
-    .weekly-list { flex: 1; overflow-y: auto; padding-right: 4px; }
-    .week-bar { margin-bottom: 8px; }
-    .week-info { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; margin-bottom: 3px; }
-    .progress-track { width: 100%; height: 8px; background: var(--aqua-light); border-radius: 4px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--aqua)); width: 0%; transition: width 0.4s ease; }
+    /* 90-Day Grid */
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .dot.green { background: #16a34a; }
+    .dot.orange { background: #f97316; }
+    .dot.white { background: #ffffff; border: 1px solid #94a3b8; }
 
-    @media (max-width: 960px) {
-      body { height: auto; overflow-y: auto; }
-      .workspace { grid-template-columns: 1fr; }
-      .day-pills { grid-template-columns: repeat(10, 1fr); }
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    .day-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s;
+    }
+    .day-btn:active { transform: scale(0.94); }
+
+    /* Solid Full Colors */
+    .day-completed {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+    }
+    .day-pending {
+      background-color: #f97316 !important;
+      color: #ffffff !important;
+      border-color: #ea580c !important;
+    }
+    .day-missed {
+      background-color: #ffffff !important;
+      color: #334155 !important;
+      border-color: #94a3b8 !important;
+    }
+    .day-selected {
+      outline: 3px solid #0f172a;
+      outline-offset: 1px;
+    }
+
+    /* Weekly Progression */
+    .week-row { margin-bottom: 10px; }
+    .week-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .progress-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #16a34a;
+      width: 0%;
+      transition: width 0.3s ease;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <h1>Brahmacharya & Habit Mastery</h1>
-      <p><span class="live-dot"></span> <span id="liveStatus">Live Sync On</span></p>
-    </div>
-    <div class="header-stats">
-      <div class="h-stat"><span>Streak</span><strong id="streakCount">0 Days</strong></div>
-      <div class="h-stat"><span>Completion</span><strong id="completionRate">0%</strong></div>
-      <div class="h-stat"><span>Pillars</span><strong>4 Core</strong></div>
-    </div>
-  </header>
-
-  <div class="workspace">
-    <div class="panel">
-      <h2 id="dayTitle">Day 1 <span id="saveMsg" style="font-size:0.7rem;color:var(--muted);"></span></h2>
-      <div class="form-group">
-        <label>Brahmacharya <input type="checkbox" id="brahmacharya" onchange="markDirtyAndSave()"></label>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Brahmacharya<br>&amp; Habit Mastery</h1>
+        <div class="sync-status" id="syncStatus">Loading...</div>
       </div>
-      <div class="form-group">
-        <label>Early Sleep <input type="checkbox" id="earlySleep" onchange="markDirtyAndSave()"></label>
-      </div>
-      <div class="form-group">
-        <label>Early Wake <input type="checkbox" id="earlyWake" onchange="markDirtyAndSave()"></label>
-      </div>
-      <div class="form-group">
-        <label>No Nail Biting <input type="checkbox" id="noNailBiting" onchange="markDirtyAndSave()"></label>
-      </div>
-
-      <textarea id="notes" placeholder="Reflections of the day..." oninput="isTyping = true"></textarea>
-      <button class="btn" id="saveBtn" onclick="saveData()">Save Progress</button>
-
-      <div class="calendar-sync">
-        <label for="reminderTime">Google Calendar Daily Reminder</label>
-        <div class="cal-row">
-          <input type="time" id="reminderTime" value="23:00">
-          <button class="btn" id="syncBtn" onclick="syncReminder()">Sync</button>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value" id="streakVal">0 Days</div>
         </div>
-        <div id="syncStatus"></div>
-      </div>
-    </div>
-
-    <div class="center-col">
-      <div class="panel chart-panel">
-        <h2>Daily Compliance Overview</h2>
-        <div class="chart-container">
-          <canvas id="dailyChart"></canvas>
+        <div class="stat-box">
+          <div class="stat-label">Completion</div>
+          <div class="stat-value" id="completionVal">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pillars</div>
+          <div class="stat-value">4 Core</div>
         </div>
       </div>
-      <div class="panel grid-panel">
-        <h2>Select Day (1–90)</h2>
-        <div class="day-pills" id="dayPills"></div>
-      </div>
     </div>
 
-    <div class="panel">
-      <h2>Weekly Progression</h2>
-      <div class="weekly-list" id="weeklyContainer"></div>
+    <!-- Current Day Editor -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="selectedDayTitle">Day 1</h2>
+        <span class="status-text" id="saveMessage">Ready</span>
+      </div>
+
+      <label class="habit-item">
+        <span>Brahmacharya</span>
+        <input type="checkbox" id="chkBrahmacharya">
+      </label>
+      <label class="habit-item">
+        <span>Early Sleep</span>
+        <input type="checkbox" id="chkEarlySleep">
+      </label>
+      <label class="habit-item">
+        <span>Early Wake</span>
+        <input type="checkbox" id="chkEarlyWake">
+      </label>
+      <label class="habit-item">
+        <span>No Nail Biting</span>
+        <input type="checkbox" id="chkNoNailBiting">
+      </label>
+
+      <textarea id="txtReflection" placeholder="Reflections of the day..."></textarea>
+      <button class="btn-save" id="btnSave" onclick="saveCurrentDay()">Save Progress</button>
+    </div>
+
+    <!-- Select Day Grid -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Select Day (1–90)</h2>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="dot green"></span> Completed (4/4)</div>
+        <div class="legend-item"><span class="dot orange"></span> Pending / Future</div>
+        <div class="legend-item"><span class="dot white"></span> Gap / Partial</div>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </div>
+
+    <!-- Weekly Progression -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Weekly Progression</h2>
+      </div>
+      <div id="weeklyContainer"></div>
     </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
+    // Replace with your deployed Google Apps Script Web App URL
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
 
     let allData = [];
     let selectedDay = 1;
-    let chartInstance = null;
-    let isSaving = false;
-    let isTyping = false;
-    let lastHash = '';
 
-    window.onload = function() {
-      fetchLatestData(true);
-      setInterval(function() {
-        if (!document.hidden && !isSaving) {
-          fetchLatestData(false);
-        }
-      }, 10000);
-    };
-
-    document.addEventListener('visibilitychange', function() {
-      if (!document.hidden && !isSaving) {
-        fetchLatestData(false);
+    function buildEmptyData() {
+      const arr = [];
+      for (let i = 1; i <= 90; i++) {
+        arr.push({
+          day: i,
+          brahmacharya: false,
+          earlySleep: false,
+          earlyWake: false,
+          noNailBiting: false,
+          reflection: "",
+          updatedAt: ""
+        });
       }
-    });
-
-    function fetchLatestData(isFirstLoad) {
-      fetch(API_URL + '?action=getAllDays')
-        .then(res => res.json())
-        .then(function(data) {
-          const newHash = JSON.stringify(data);
-          const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          document.getElementById('liveStatus').textContent = 'Live Sync • ' + nowTime;
-
-          if (isFirstLoad || newHash !== lastHash) {
-            allData = data;
-            lastHash = newHash;
-
-            if (isFirstLoad) {
-              initChart();
-              loadDayData(1);
-            } else {
-              updateChart();
-              if (!isTyping) {
-                loadDayData(selectedDay);
-              } else {
-                renderDayPills();
-              }
-            }
-            renderWeekly();
-            updateDashboard();
-          }
-        })
-        .catch(function() {
-          document.getElementById('liveStatus').textContent = 'Sync retrying...';
-        });
+      return arr;
     }
 
-    function renderDayPills() {
-      const container = document.getElementById('dayPills');
-      container.innerHTML = '';
-      allData.forEach(d => {
-        const pill = document.createElement('div');
-        pill.className = 'day-pill';
-        if (d.completedCount === 4) pill.classList.add('done');
-        else if (d.completedCount > 0) pill.classList.add('partial');
-        if (d.day === selectedDay) pill.classList.add('active');
-        pill.textContent = d.day;
-        pill.onclick = () => {
-          isTyping = false;
-          loadDayData(d.day);
-        };
-        container.appendChild(pill);
-      });
+    function countCompletedHabits(item) {
+      let count = 0;
+      if (item.brahmacharya) count++;
+      if (item.earlySleep) count++;
+      if (item.earlyWake) count++;
+      if (item.noNailBiting) count++;
+      return count;
     }
 
-    function loadDayData(day) {
-      selectedDay = day;
-      const data = allData.find(d => d.day === day);
-      if (!data) return;
+    async function loadData() {
+      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        document.getElementById("syncStatus").textContent = "Set Web App URL";
+        allData = buildEmptyData();
+        renderAll();
+        return;
+      }
 
-      document.getElementById('dayTitle').innerHTML =
-        `Day ${day} <span id="saveMsg" style="font-size:0.7rem;color:var(--muted);">${data.updatedAt || ''}</span>`;
-      document.getElementById('brahmacharya').checked = data.brahmacharya;
-      document.getElementById('earlySleep').checked = data.earlySleep;
-      document.getElementById('earlyWake').checked = data.earlyWake;
-      document.getElementById('noNailBiting').checked = data.noNailBiting;
-      document.getElementById('notes').value = data.notes;
-      renderDayPills();
+      try {
+        document.getElementById("syncStatus").textContent = "Syncing...";
+        const res = await fetch(WEB_APP_URL);
+        const json = await res.json();
+
+        if (Array.isArray(json)) {
+          allData = json;
+          document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
+        } else {
+          document.getElementById("saveMessage").textContent = "Invalid server response";
+          allData = buildEmptyData();
+        }
+      } catch (err) {
+        document.getElementById("saveMessage").textContent = "Error: " + err.message;
+        allData = buildEmptyData();
+      }
+      renderAll();
     }
 
-    function markDirtyAndSave() {
-      saveData();
-    }
-
-    function saveData() {
-      isSaving = true;
-      isTyping = false;
-      const btn = document.getElementById('saveBtn');
-      const msg = document.getElementById('saveMsg');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-      if (msg) msg.textContent = 'Syncing...';
-
-      const payload = {
-        action: 'saveDayProgress',
-        day: selectedDay,
-        brahmacharya: document.getElementById('brahmacharya').checked,
-        earlySleep: document.getElementById('earlySleep').checked,
-        earlyWake: document.getElementById('earlyWake').checked,
-        noNailBiting: document.getElementById('noNailBiting').checked,
-        notes: document.getElementById('notes').value
+    function getDayRecord(dayNum) {
+      const idx = allData.findIndex(d => Number(d.day) === Number(dayNum));
+      if (idx !== -1) return allData[idx];
+      return {
+        day: dayNum,
+        brahmacharya: false,
+        earlySleep: false,
+        earlyWake: false,
+        noNailBiting: false,
+        reflection: ""
       };
-
-      fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      })
-        .then(res => res.json())
-        .then(function(updated) {
-          const index = allData.findIndex(d => d.day === updated.day);
-          if (index !== -1) allData[index] = updated;
-          lastHash = JSON.stringify(allData);
-
-          btn.disabled = false;
-          btn.textContent = 'Save Progress';
-          isSaving = false;
-
-          renderDayPills();
-          renderWeekly();
-          updateChart();
-          updateDashboard();
-
-          const updatedMsg = document.getElementById('saveMsg');
-          if (updatedMsg) updatedMsg.textContent = 'Saved live!';
-        })
-        .catch(function(err) {
-          btn.disabled = false;
-          btn.textContent = 'Save Progress';
-          isSaving = false;
-          const errMsg = document.getElementById('saveMsg');
-          if (errMsg) errMsg.textContent = 'Error: ' + err.message;
-        });
     }
 
-    function syncReminder() {
-      const btn = document.getElementById('syncBtn');
-      const status = document.getElementById('syncStatus');
-      const time = document.getElementById('reminderTime').value;
-
-      btn.disabled = true;
-      btn.textContent = '...';
-      status.textContent = '';
-
-      fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'syncCalendarReminder', time: time })
-      })
-        .then(res => res.json())
-        .then(function(msg) {
-          btn.disabled = false;
-          btn.textContent = 'Sync';
-          status.textContent = msg;
-        })
-        .catch(function(err) {
-          btn.disabled = false;
-          btn.textContent = 'Sync';
-          status.textContent = 'Error: ' + err.message;
-        });
+    function selectDay(dayNum) {
+      selectedDay = dayNum;
+      renderEditor();
+      renderGrid();
     }
 
-    function renderWeekly() {
-      const container = document.getElementById('weeklyContainer');
-      container.innerHTML = '';
-      for (let i = 0; i < allData.length; i += 7) {
-        const week = allData.slice(i, i + 7);
-        const completed = week.reduce((acc, curr) => acc + curr.completedCount, 0);
-        const total = week.length * 4;
-        const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
-        const weekDiv = document.createElement('div');
-        weekDiv.className = 'week-bar';
-        weekDiv.innerHTML = `
-          <div class="week-info">
-            <span>Week ${Math.floor(i / 7) + 1}</span>
+    function renderEditor() {
+      const rec = getDayRecord(selectedDay);
+      document.getElementById("selectedDayTitle").textContent = "Day " + selectedDay;
+      document.getElementById("chkBrahmacharya").checked = Boolean(rec.brahmacharya);
+      document.getElementById("chkEarlySleep").checked = Boolean(rec.earlySleep);
+      document.getElementById("chkEarlyWake").checked = Boolean(rec.earlyWake);
+      document.getElementById("chkNoNailBiting").checked = Boolean(rec.noNailBiting);
+      document.getElementById("txtReflection").value = rec.reflection || "";
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("dayGrid");
+      grid.innerHTML = "";
+
+      for (let i = 1; i <= 90; i++) {
+        const rec = getDayRecord(i);
+        const doneCount = countCompletedHabits(rec);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn";
+        btn.textContent = i;
+
+        if (doneCount === 4) {
+          btn.classList.add("day-completed");
+        } else if (doneCount === 0 && !rec.reflection && !rec.updatedAt) {
+          btn.classList.add("day-pending");
+        } else {
+          btn.classList.add("day-missed");
+        }
+
+        if (i === selectedDay) {
+          btn.classList.add("day-selected");
+        }
+
+        btn.onclick = () => selectDay(i);
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderStatsAndWeeks() {
+      let totalCompletedDays = 0;
+      let totalHabitsDone = 0;
+      let streak = 0;
+
+      for (let i = 1; i <= 90; i++) {
+        const done = countCompletedHabits(getDayRecord(i));
+        totalHabitsDone += done;
+        if (done === 4) {
+          totalCompletedDays++;
+        }
+      }
+
+      for (let i = 1; i <= 90; i++) {
+        if (countCompletedHabits(getDayRecord(i)) === 4) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+
+      const completionPct = Math.round((totalHabitsDone / (90 * 4)) * 100);
+      document.getElementById("streakVal").textContent = streak + " Days";
+      document.getElementById("completionVal").textContent = completionPct + "%";
+
+      // Weekly progression (13 weeks covering 90 days)
+      const weekly = document.getElementById("weeklyContainer");
+      weekly.innerHTML = "";
+      for (let w = 0; w < 13; w++) {
+        const start = w * 7 + 1;
+        const end = Math.min((w + 1) * 7, 90);
+        const daysInWeek = end - start + 1;
+        let doneInWeek = 0;
+
+        for (let d = start; d <= end; d++) {
+          doneInWeek += countCompletedHabits(getDayRecord(d));
+        }
+
+        const pct = Math.round((doneInWeek / (daysInWeek * 4)) * 100);
+        const row = document.createElement("div");
+        row.className = "week-row";
+        row.innerHTML = `
+          <div class="week-label">
+            <span>Week ${w + 1} (Day ${start}–${end})</span>
             <span>${pct}%</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${pct}%;"></div>
-          </div>`;
-        container.appendChild(weekDiv);
+          <div class="progress-bg">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        weekly.appendChild(row);
       }
     }
 
-    function initChart() {
-      const ctx = document.getElementById('dailyChart').getContext('2d');
-      chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: allData.map(d => d.day),
-          datasets: [{
-            label: 'Habits Completed (Out of 4)',
-            data: allData.map(d => d.completedCount),
-            backgroundColor: '#06b6d4',
-            borderRadius: 4
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: { beginAtZero: true, max: 4, ticks: { stepSize: 1 } },
-            x: { grid: { display: false }, ticks: { maxTicksLimit: 18 } }
-          }
-        }
-      });
+    function renderAll() {
+      renderEditor();
+      renderGrid();
+      renderStatsAndWeeks();
     }
 
-    function updateChart() {
-      if (!chartInstance) return;
-      chartInstance.data.datasets[0].data = allData.map(d => d.completedCount);
-      chartInstance.update('none');
-    }
+    async function saveCurrentDay() {
+      const payload = {
+        day: selectedDay,
+        brahmacharya: document.getElementById("chkBrahmacharya").checked,
+        earlySleep: document.getElementById("chkEarlySleep").checked,
+        earlyWake: document.getElementById("chkEarlyWake").checked,
+        noNailBiting: document.getElementById("chkNoNailBiting").checked,
+        reflection: document.getElementById("txtReflection").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
 
-    function updateDashboard() {
-      const completedDays = allData.filter(d => d.completedCount === 4).length;
-      const rate = Math.round((completedDays / allData.length) * 100);
-      document.getElementById('completionRate').textContent = rate + '%';
-
-      let streak = 0;
-      for (let i = 0; i < allData.length; i++) {
-        if (allData[i].completedCount === 4) streak++;
-        else break;
+      // Update local state immediately so UI turns full green right away
+      const idx = allData.findIndex(d => Number(d.day) === Number(selectedDay));
+      if (idx !== -1) {
+        allData[idx] = payload;
+      } else {
+        allData.push(payload);
       }
-      document.getElementById('streakCount').textContent = streak + ' Days';
-    }
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-  </script>
+      renderAll();
 
+      const msgEl = document.getElementById("saveMessage");
+      msgEl.textContent = "Saving...";
+
+      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        msgEl.textContent = "Saved locally (add Web App URL to sync)";
+        return;
+      }
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        msgEl.textContent = "Saved Day " + selectedDay;
+        document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
+      } catch (err) {
+        msgEl.textContent = "Save failed: " + err.message;
+      }
+    }
+
+    loadData();
+  </script>
 </body>
 </html>

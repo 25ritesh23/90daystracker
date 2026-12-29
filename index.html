@@ -60,7 +60,7 @@
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #0284c7; }
     .status-text { font-size: 12px; color: #475569; font-weight: 600; }
 
-    /* Lock Notice Banner */
+    /* Lock & Done Banners */
     .lock-banner {
       background: #fef3c7;
       border: 1px solid #f59e0b;
@@ -71,6 +71,25 @@
       font-weight: 600;
       margin-bottom: 12px;
       display: none;
+    }
+    .done-banner {
+      background: #dcfce7;
+      border: 1px solid #16a34a;
+      color: #166534;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .done-banner small {
+      display: block;
+      font-weight: 500;
+      margin-top: 6px;
+      color: #14532d;
+      font-size: 12px;
     }
 
     /* Habits Checklist */
@@ -98,9 +117,7 @@
       accent-color: #16a34a;
       cursor: pointer;
     }
-    .habit-item input[type="checkbox"]:disabled {
-      cursor: not-allowed;
-    }
+    .habit-item input[type="checkbox"]:disabled { cursor: not-allowed; }
 
     textarea {
       width: 100%;
@@ -124,10 +141,17 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.25s ease;
     }
     .btn-save:disabled {
       background: #94a3b8;
       cursor: not-allowed;
+    }
+    .btn-save.btn-done {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      cursor: default !important;
+      opacity: 1 !important;
     }
     .btn-reset {
       background: #ef4444;
@@ -173,7 +197,6 @@
     }
     .day-btn:active { transform: scale(0.94); }
 
-    /* Solid Full Colors */
     .day-completed {
       background-color: #16a34a !important;
       color: #ffffff !important;
@@ -289,27 +312,31 @@
       </div>
 
       <div class="lock-banner" id="lockBanner"></div>
+      <div class="done-banner" id="doneBanner"></div>
 
-      <label class="habit-item" id="lblBrahmacharya">
-        <span>Brahmacharya</span>
-        <input type="checkbox" id="chkBrahmacharya" onchange="onHabitToggle()">
-      </label>
-      <label class="habit-item" id="lblEarlySleep">
-        <span>Early Sleep</span>
-        <input type="checkbox" id="chkEarlySleep" onchange="onHabitToggle()">
-      </label>
-      <label class="habit-item" id="lblEarlyWake">
-        <span>Early Wake</span>
-        <input type="checkbox" id="chkEarlyWake" onchange="onHabitToggle()">
-      </label>
-      <label class="habit-item" id="lblNoNailBiting">
-        <span>No Nail Biting</span>
-        <input type="checkbox" id="chkNoNailBiting" onchange="onHabitToggle()">
-      </label>
+      <div id="formInputsContainer">
+        <label class="habit-item" id="lblBrahmacharya">
+          <span>Brahmacharya</span>
+          <input type="checkbox" id="chkBrahmacharya">
+        </label>
+        <label class="habit-item" id="lblEarlySleep">
+          <span>Early Sleep</span>
+          <input type="checkbox" id="chkEarlySleep">
+        </label>
+        <label class="habit-item" id="lblEarlyWake">
+          <span>Early Wake</span>
+          <input type="checkbox" id="chkEarlyWake">
+        </label>
+        <label class="habit-item" id="lblNoNailBiting">
+          <span>No Nail Biting</span>
+          <input type="checkbox" id="chkNoNailBiting">
+        </label>
 
-      <textarea id="txtReflection" placeholder="Reflections of the day..."></textarea>
+        <textarea id="txtReflection" placeholder="Reflections of the day..."></textarea>
+      </div>
+
       <div class="btn-row">
-        <button class="btn-save" id="btnSave" onclick="saveCurrentDay(false)">Save Progress</button>
+        <button class="btn-save" id="btnSave" onclick="saveCurrentDay()">Save Progress</button>
       </div>
     </div>
 
@@ -349,7 +376,6 @@
 
     function getUnlockTime(dayNum) {
       const [y, m, d] = CHALLENGE_START_DATE.split("-").map(Number);
-      // Day 1 unlocks at startDate + 1 day at 10:00 AM
       return new Date(y, m - 1, d + dayNum, 10, 0, 0);
     }
 
@@ -367,7 +393,9 @@
           earlyWake: false,
           noNailBiting: false,
           reflection: "",
-          updatedAt: ""
+          updatedAt: "",
+          status: "Pending",
+          isSaved: false
         });
       }
       return arr;
@@ -396,7 +424,10 @@
         const json = await res.json();
 
         if (Array.isArray(json)) {
-          allData = json;
+          allData = json.map(item => ({
+            ...item,
+            isSaved: Boolean(item.isSaved || item.updatedAt || item.status === "Successful" || item.status === "Unsuccessful")
+          }));
           document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
         } else {
           document.getElementById("saveMessage").textContent = "Invalid server response";
@@ -417,7 +448,9 @@
         earlyWake: false,
         noNailBiting: false,
         reflection: "",
-        updatedAt: ""
+        updatedAt: "",
+        status: "Pending",
+        isSaved: false
       };
     }
 
@@ -431,6 +464,12 @@
       const rec = getDayRecord(selectedDay);
       const unlocked = isDayUnlocked(selectedDay);
       const unlockDate = getUnlockTime(selectedDay);
+      const nextDayUnlock = getUnlockTime(selectedDay + 1);
+      const nextFormatted = nextDayUnlock.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
 
       document.getElementById("selectedDayTitle").textContent = "Day " + selectedDay;
       document.getElementById("chkBrahmacharya").checked = Boolean(rec.brahmacharya);
@@ -439,9 +478,34 @@
       document.getElementById("chkNoNailBiting").checked = Boolean(rec.noNailBiting);
       document.getElementById("txtReflection").value = rec.reflection || "";
 
-      const banner = document.getElementById("lockBanner");
+      const lockBanner = document.getElementById("lockBanner");
+      const doneBanner = document.getElementById("doneBanner");
+      const formContainer = document.getElementById("formInputsContainer");
+      const btnSave = document.getElementById("btnSave");
       const ids = ["chkBrahmacharya", "chkEarlySleep", "chkEarlyWake", "chkNoNailBiting"];
       const lblIds = ["lblBrahmacharya", "lblEarlySleep", "lblEarlyWake", "lblNoNailBiting"];
+
+      btnSave.classList.remove("btn-done");
+
+      // Case 1: Already saved -> Hide checkboxes & reflection box, show green Done button
+      if (rec.isSaved) {
+        const doneCount = countCompletedHabits(rec);
+        lockBanner.style.display = "none";
+        formContainer.style.display = "none";
+        doneBanner.style.display = "block";
+        doneBanner.innerHTML =
+          `✅ Day ${selectedDay} Saved (${doneCount}/4 Complete)` +
+          `<small>Next day (Day ${Math.min(selectedDay + 1, 90)}) opens on ${nextFormatted} at 10:00 AM.</small>`;
+        btnSave.textContent = "Done ✓";
+        btnSave.classList.add("btn-done");
+        btnSave.disabled = true;
+        document.getElementById("saveMessage").textContent = "Completed";
+        return;
+      }
+
+      // Case 2: Not saved yet, but locked until 10 AM next day
+      formContainer.style.display = "block";
+      doneBanner.style.display = "none";
 
       if (!unlocked) {
         const formatted = unlockDate.toLocaleDateString("en-IN", {
@@ -449,16 +513,21 @@
           month: "short",
           year: "numeric"
         });
-        banner.style.display = "block";
-        banner.textContent = "🔒 Locked (1-day delay rule): Unlocks on " + formatted + " at 10:00 AM.";
+        lockBanner.style.display = "block";
+        lockBanner.textContent = "🔒 Locked (1-day delay rule): Unlocks on " + formatted + " at 10:00 AM.";
         ids.forEach(id => document.getElementById(id).disabled = true);
         lblIds.forEach(id => document.getElementById(id).classList.add("locked"));
-        document.getElementById("btnSave").disabled = true;
+        btnSave.textContent = "Save Progress";
+        btnSave.disabled = true;
+        document.getElementById("saveMessage").textContent = "Locked";
       } else {
-        banner.style.display = "none";
+        // Case 3: Unlocked and ready to fill
+        lockBanner.style.display = "none";
         ids.forEach(id => document.getElementById(id).disabled = false);
         lblIds.forEach(id => document.getElementById(id).classList.remove("locked"));
-        document.getElementById("btnSave").disabled = false;
+        btnSave.textContent = "Save Progress";
+        btnSave.disabled = false;
+        document.getElementById("saveMessage").textContent = "Ready";
       }
     }
 
@@ -476,7 +545,7 @@
 
         if (doneCount === 4) {
           btn.classList.add("day-completed");
-        } else if (doneCount === 0 && !rec.reflection) {
+        } else if (doneCount === 0 && !rec.reflection && !rec.isSaved) {
           btn.classList.add("day-pending");
         } else {
           btn.classList.add("day-missed");
@@ -598,13 +667,9 @@
       animate();
     }
 
-    function onHabitToggle() {
-      if (!isDayUnlocked(selectedDay)) return;
-      saveCurrentDay(true);
-    }
-
-    async function saveCurrentDay(isAutoToggle) {
-      if (!isDayUnlocked(selectedDay)) return;
+    async function saveCurrentDay() {
+      const rec = getDayRecord(selectedDay);
+      if (!isDayUnlocked(selectedDay) || rec.isSaved) return;
 
       const payload = {
         day: selectedDay,
@@ -613,27 +678,29 @@
         earlyWake: document.getElementById("chkEarlyWake").checked,
         noNailBiting: document.getElementById("chkNoNailBiting").checked,
         reflection: document.getElementById("txtReflection").value.trim(),
-        updatedAt: new Date().toISOString()
+        updatedAt: new Date().toISOString(),
+        isSaved: true
       };
 
       const doneCount = countCompletedHabits(payload);
+      payload.status = doneCount === 4 ? "Successful" : "Unsuccessful";
 
+      // Update UI immediately -> hides checkboxes & reflection box, turns button green "Done ✓"
       const idx = allData.findIndex(d => Number(d.day) === Number(selectedDay));
       if (idx !== -1) allData[idx] = payload;
       else allData.push(payload);
 
-      renderGrid();
-      renderStatsAndWeeks();
+      renderAll();
 
       if (doneCount === 4) {
         triggerCelebration(selectedDay);
       }
 
       const msgEl = document.getElementById("saveMessage");
-      msgEl.textContent = isAutoToggle ? "Auto-saving..." : "Saving...";
+      msgEl.textContent = "Saving...";
 
       if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-        msgEl.textContent = "Updated locally (set Web App URL)";
+        msgEl.textContent = "Saved locally (set Web App URL)";
         return;
       }
 
@@ -644,7 +711,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        msgEl.textContent = "Saved Day " + selectedDay + " ✓";
+        msgEl.textContent = "Saved ✓";
         document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
       } catch (err) {
         msgEl.textContent = "Save failed: " + err.message;
@@ -652,14 +719,14 @@
     }
 
     async function resetAllTestData() {
-      const ok = confirm("Are you sure you want to delete all saved test ticks and reset all 90 days?");
+      const ok = confirm("Are you sure you want to delete all saved data and reset all 90 days?");
       if (!ok) return;
 
       allData = buildEmptyData();
       renderAll();
       document.getElementById("saveMessage").textContent = "Resetting...";
 
-      if (WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec")) {
+      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
         document.getElementById("saveMessage").textContent = "Reset locally";
         return;
       }

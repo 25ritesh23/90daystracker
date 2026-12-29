@@ -60,6 +60,222 @@
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #0284c7; }
     .status-text { font-size: 12px; color: #475569; font-weight: 600; }
 
+    /* ================= 0-90 STATION MAP ================= */
+    .journey-card {
+      padding: 14px 14px 10px;
+      cursor: pointer;
+    }
+    .journey-hint {
+      font-size: 11px;
+      color: #0284c7;
+      font-weight: 600;
+      background: #e0f2fe;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .journey-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 6px 10px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+    .journey-scroll::-webkit-scrollbar { height: 6px; }
+    .journey-scroll::-webkit-scrollbar-thumb {
+      background: #bae6fd;
+      border-radius: 999px;
+    }
+    .journey-track {
+      position: relative;
+      height: 128px;
+      min-width: max-content;
+    }
+    /* Base road/rail track line */
+    .track-line-bg {
+      position: absolute;
+      top: 74px;
+      left: 0;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      z-index: 1;
+    }
+    .track-line-progress {
+      position: absolute;
+      top: 74px;
+      left: 0;
+      height: 6px;
+      width: 0px;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      border-radius: 999px;
+      z-index: 2;
+      transition: width 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Station Node */
+    .station-node {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+    .flag-pole {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 68px;
+    }
+    .flag-icon {
+      display: inline-block;
+      line-height: 1;
+    }
+    /* Daily blue flag */
+    .station-node.daily .flag-icon {
+      width: 14px;
+      height: 10px;
+      background: #38bdf8;
+      border-radius: 2px 6px 6px 2px;
+      position: relative;
+      margin-bottom: 1px;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.3);
+    }
+    .station-node.daily.reached .flag-icon {
+      background: #0284c7;
+    }
+    .station-node.daily .pole-stick {
+      width: 2px;
+      height: 14px;
+      background: #64748b;
+    }
+    .station-node.daily .node-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      border: 2px solid #0284c7;
+      margin-top: 2px;
+    }
+    .station-node.daily.reached .node-dot {
+      background: #0284c7;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px #0284c7;
+    }
+    .station-node.daily .node-day {
+      font-size: 9px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    /* Milestone 10-day BIG YELLOW FLAG */
+    .station-node.milestone .flag-icon {
+      font-size: 20px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+      margin-bottom: 2px;
+    }
+    .station-node.milestone .yellow-flag {
+      width: 26px;
+      height: 18px;
+      background: #facc15;
+      border: 1.5px solid #ca8a04;
+      border-radius: 3px 8px 8px 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #713f12;
+      box-shadow: 0 2px 5px rgba(202, 138, 4, 0.35);
+    }
+    .station-node.milestone .pole-stick {
+      width: 3px;
+      height: 22px;
+      background: #854d0e;
+    }
+    .station-node.milestone .node-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 3px solid #ca8a04;
+      margin-top: -1px;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.4);
+    }
+    .station-node.milestone.reached .node-dot {
+      background: #16a34a;
+      border-color: #facc15;
+    }
+    .station-node.milestone .node-day {
+      font-size: 11px;
+      font-weight: 800;
+      color: #854d0e;
+      margin-top: 5px;
+    }
+    .station-node.milestone .station-name {
+      font-size: 9px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Walking Human SVG */
+    .walker {
+      position: absolute;
+      top: 30px;
+      left: 0px;
+      transform: translateX(-50%);
+      z-index: 10;
+      transition: left 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      pointer-events: none;
+    }
+    .walker svg {
+      width: 36px;
+      height: 44px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+    /* Walking bounce & leg/arm swing */
+    .walker.walking svg {
+      animation: bodyBounce 0.35s infinite alternate ease-in-out;
+    }
+    .walker.walking .leg-left {
+      transform-origin: 18px 26px;
+      animation: legSwingA 0.35s infinite alternate ease-in-out;
+    }
+    .walker.walking .leg-right {
+      transform-origin: 18px 26px;
+      animation: legSwingB 0.35s infinite alternate ease-in-out;
+    }
+    .walker.walking .arm-left {
+      transform-origin: 18px 15px;
+      animation: legSwingB 0.35s infinite alternate ease-in-out;
+    }
+    .walker.walking .arm-right {
+      transform-origin: 18px 15px;
+      animation: legSwingA 0.35s infinite alternate ease-in-out;
+    }
+    @keyframes bodyBounce {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-4px); }
+    }
+    @keyframes legSwingA {
+      from { transform: rotate(-28deg); }
+      to { transform: rotate(28deg); }
+    }
+    @keyframes legSwingB {
+      from { transform: rotate(28deg); }
+      to { transform: rotate(-28deg); }
+    }
+    /* ===================================================== */
+
     /* Lock & Done Banners */
     .lock-banner {
       background: #fef3c7;
@@ -304,6 +520,39 @@
       </div>
     </div>
 
+    <!-- 0-90 Days Scrollable Station Map -->
+    <div class="card journey-card" id="journeyCard" onclick="replayWalkAnimation()">
+      <div class="card-header" style="margin-bottom:4px;">
+        <h2 class="card-title">0 → 90 Days Station Map</h2>
+        <span class="journey-hint">Tap to Walk 🚶</span>
+      </div>
+      <div class="journey-scroll" id="journeyScroll">
+        <div class="journey-track" id="journeyTrack">
+          <div class="track-line-bg" id="trackLineBg"></div>
+          <div class="track-line-progress" id="trackLineProgress"></div>
+          <div id="stationNodes"></div>
+
+          <!-- Walking Human Character -->
+          <div class="walker" id="walkerCharacter">
+            <svg viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <circle cx="18" cy="8" r="5" fill="#0f172a"/>
+              <!-- Back Arm -->
+              <line class="arm-left" x1="18" y1="15" x2="11" y2="23" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Torso -->
+              <line x1="18" y1="13" x2="18" y2="26" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Front Arm -->
+              <line class="arm-right" x1="18" y1="15" x2="25" y2="22" stroke="#0ea5b7" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Back Leg -->
+              <line class="leg-left" x1="18" y1="26" x2="12" y2="39" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Front Leg -->
+              <line class="leg-right" x1="18" y1="26" x2="24" y2="39" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Current Day Editor -->
     <div class="card">
       <div class="card-header">
@@ -365,14 +614,31 @@
 
   <script>
     // Replace with your deployed Google Apps Script Web App URL
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
+    const WEB_APP_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
     // Challenge Day 1 date (YYYY-MM-DD)
-    // Day 1 unlocks on Day 2 at 10:00 AM local time (one-day delay rule)
     const CHALLENGE_START_DATE = "2026-12-28";
+
+    const STEP_GAP = 42; // Horizontal spacing between each day flag (px)
+    const TRACK_START_PAD = 34;
+
+    const MILESTONES = {
+      0: "Start",
+      10: "First Spark",
+      20: "Momentum",
+      30: "Iron Will",
+      40: "Focused Mind",
+      50: "Halfway Hero",
+      60: "Unstoppable",
+      70: "Discipline Pro",
+      80: "Legend Mode",
+      90: "Mastery!"
+    };
 
     let allData = [];
     let selectedDay = 1;
+    let currentWalkTargetDay = 0;
+    let walkTimer = null;
 
     function getUnlockTime(dayNum) {
       const [y, m, d] = CHALLENGE_START_DATE.split("-").map(Number);
@@ -410,11 +676,112 @@
       return count;
     }
 
+    function getCurrentCompletedDaysCount() {
+      let count = 0;
+      for (let i = 1; i <= 90; i++) {
+        if (countCompletedHabits(getDayRecord(i)) === 4) {
+          count++;
+        } else {
+          break;
+        }
+      }
+      return count;
+    }
+
+    function buildStationMap() {
+      const nodesContainer = document.getElementById("stationNodes");
+      const track = document.getElementById("journeyTrack");
+      const lineBg = document.getElementById("trackLineBg");
+
+      const totalWidth = TRACK_START_PAD * 2 + 90 * STEP_GAP;
+      track.style.width = totalWidth + "px";
+      lineBg.style.left = TRACK_START_PAD + "px";
+      lineBg.style.width = (90 * STEP_GAP) + "px";
+      document.getElementById("trackLineProgress").style.left = TRACK_START_PAD + "px";
+
+      nodesContainer.innerHTML = "";
+      const completedCount = getCurrentCompletedDaysCount();
+
+      for (let day = 0; day <= 90; day++) {
+        const isMilestone = MILESTONES.hasOwnProperty(day);
+        const node = document.createElement("div");
+        node.className = "station-node " + (isMilestone ? "milestone" : "daily");
+        if (day <= completedCount) node.classList.add("reached");
+        node.style.left = (TRACK_START_PAD + day * STEP_GAP) + "px";
+
+        if (isMilestone) {
+          node.innerHTML = `
+            <div class="flag-pole">
+              <div class="yellow-flag">${day}</div>
+              <div class="pole-stick"></div>
+            </div>
+            <div class="node-dot"></div>
+            <div class="node-day">D${day}</div>
+            <div class="station-name">${MILESTONES[day]}</div>
+          `;
+        } else {
+          node.innerHTML = `
+            <div class="flag-pole">
+              <div class="flag-icon"></div>
+              <div class="pole-stick"></div>
+            </div>
+            <div class="node-dot"></div>
+            <div class="node-day">${day}</div>
+          `;
+        }
+        nodesContainer.appendChild(node);
+      }
+    }
+
+    function walkToDay(targetDay, fromZero = false) {
+      currentWalkTargetDay = Math.max(0, Math.min(90, targetDay));
+      const walker = document.getElementById("walkerCharacter");
+      const progress = document.getElementById("trackLineProgress");
+      const scrollBox = document.getElementById("journeyScroll");
+
+      const targetX = TRACK_START_PAD + currentWalkTargetDay * STEP_GAP;
+
+      if (walkTimer) clearTimeout(walkTimer);
+
+      if (fromZero) {
+        // Snap to Day 0 without transition first
+        walker.style.transition = "none";
+        progress.style.transition = "none";
+        walker.style.left = TRACK_START_PAD + "px";
+        progress.style.width = "0px";
+        scrollBox.scrollLeft = 0;
+
+        // Force reflow
+        void walker.offsetWidth;
+
+        // Re-enable smooth walking transition
+        walker.style.transition = "left 1.4s cubic-bezier(0.25, 0.8, 0.25, 1)";
+        progress.style.transition = "width 1.4s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      }
+
+      walker.classList.add("walking");
+      walker.style.left = targetX + "px";
+      progress.style.width = (currentWalkTargetDay * STEP_GAP) + "px";
+
+      // Center scroll view on the target station
+      const centerScroll = Math.max(0, targetX - scrollBox.clientWidth / 2);
+      scrollBox.scrollTo({ left: centerScroll, behavior: "smooth" });
+
+      walkTimer = setTimeout(() => {
+        walker.classList.remove("walking");
+      }, fromZero ? 1450 : 1250);
+    }
+
+    function replayWalkAnimation() {
+      const target = getCurrentCompletedDaysCount();
+      walkToDay(target, true);
+    }
+
     async function loadData() {
       allData = buildEmptyData();
       if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
         document.getElementById("syncStatus").textContent = "Set Web App URL";
-        renderAll();
+        renderAll(true);
         return;
       }
 
@@ -435,7 +802,7 @@
       } catch (err) {
         document.getElementById("saveMessage").textContent = "Error: " + err.message;
       }
-      renderAll();
+      renderAll(true);
     }
 
     function getDayRecord(dayNum) {
@@ -487,7 +854,6 @@
 
       btnSave.classList.remove("btn-done");
 
-      // Case 1: Already saved -> Hide checkboxes & reflection box, show green Done button
       if (rec.isSaved) {
         const doneCount = countCompletedHabits(rec);
         lockBanner.style.display = "none";
@@ -503,7 +869,6 @@
         return;
       }
 
-      // Case 2: Not saved yet, but locked until 10 AM next day
       formContainer.style.display = "block";
       doneBanner.style.display = "none";
 
@@ -521,7 +886,6 @@
         btnSave.disabled = true;
         document.getElementById("saveMessage").textContent = "Locked";
       } else {
-        // Case 3: Unlocked and ready to fill
         lockBanner.style.display = "none";
         ids.forEach(id => document.getElementById(id).disabled = false);
         lblIds.forEach(id => document.getElementById(id).classList.remove("locked"));
@@ -562,18 +926,10 @@
 
     function renderStatsAndWeeks() {
       let totalHabitsDone = 0;
-      let streak = 0;
+      const streak = getCurrentCompletedDaysCount();
 
       for (let i = 1; i <= 90; i++) {
         totalHabitsDone += countCompletedHabits(getDayRecord(i));
-      }
-
-      for (let i = 1; i <= 90; i++) {
-        if (countCompletedHabits(getDayRecord(i)) === 4) {
-          streak++;
-        } else {
-          break;
-        }
       }
 
       const completionPct = Math.round((totalHabitsDone / (90 * 4)) * 100);
@@ -608,10 +964,12 @@
       }
     }
 
-    function renderAll() {
+    function renderAll(animateFromZero = false) {
+      buildStationMap();
       renderEditor();
       renderGrid();
       renderStatsAndWeeks();
+      walkToDay(getCurrentCompletedDaysCount(), animateFromZero);
     }
 
     function triggerCelebration(dayNum) {
@@ -685,12 +1043,12 @@
       const doneCount = countCompletedHabits(payload);
       payload.status = doneCount === 4 ? "Successful" : "Unsuccessful";
 
-      // Update UI immediately -> hides checkboxes & reflection box, turns button green "Done ✓"
       const idx = allData.findIndex(d => Number(d.day) === Number(selectedDay));
       if (idx !== -1) allData[idx] = payload;
       else allData.push(payload);
 
-      renderAll();
+      // Walk smoothly 1 step forward (not from zero)
+      renderAll(false);
 
       if (doneCount === 4) {
         triggerCelebration(selectedDay);
@@ -723,10 +1081,10 @@
       if (!ok) return;
 
       allData = buildEmptyData();
-      renderAll();
+      renderAll(true);
       document.getElementById("saveMessage").textContent = "Resetting...";
 
-      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+      if (WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec")) {
         document.getElementById("saveMessage").textContent = "Reset locally";
         return;
       }

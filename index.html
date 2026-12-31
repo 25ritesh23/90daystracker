@@ -60,11 +60,8 @@
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: #0284c7; }
     .status-text { font-size: 12px; color: #475569; font-weight: 600; }
 
-    /* ================= 0-90 STATION MAP ================= */
-    .journey-card {
-      padding: 14px 14px 10px;
-      cursor: pointer;
-    }
+    /* 0-90 STATION MAP */
+    .journey-card { padding: 14px 14px 10px; cursor: pointer; }
     .journey-hint {
       font-size: 11px;
       color: #0284c7;
@@ -81,16 +78,8 @@
       scroll-behavior: smooth;
     }
     .journey-scroll::-webkit-scrollbar { height: 6px; }
-    .journey-scroll::-webkit-scrollbar-thumb {
-      background: #bae6fd;
-      border-radius: 999px;
-    }
-    .journey-track {
-      position: relative;
-      height: 128px;
-      min-width: max-content;
-    }
-    /* Base road/rail track line */
+    .journey-scroll::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 999px; }
+    .journey-track { position: relative; height: 128px; min-width: max-content; }
     .track-line-bg {
       position: absolute;
       top: 74px;
@@ -112,7 +101,6 @@
       transition: width 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    /* Station Node */
     .station-node {
       position: absolute;
       top: 0;
@@ -129,28 +117,15 @@
       justify-content: flex-end;
       height: 68px;
     }
-    .flag-icon {
-      display: inline-block;
-      line-height: 1;
-    }
-    /* Daily blue flag */
     .station-node.daily .flag-icon {
       width: 14px;
       height: 10px;
       background: #38bdf8;
       border-radius: 2px 6px 6px 2px;
-      position: relative;
       margin-bottom: 1px;
-      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.3);
     }
-    .station-node.daily.reached .flag-icon {
-      background: #0284c7;
-    }
-    .station-node.daily .pole-stick {
-      width: 2px;
-      height: 14px;
-      background: #64748b;
-    }
+    .station-node.daily.reached .flag-icon { background: #0284c7; }
+    .station-node.daily .pole-stick { width: 2px; height: 14px; background: #64748b; }
     .station-node.daily .node-dot {
       width: 12px;
       height: 12px;
@@ -164,19 +139,8 @@
       border-color: #ffffff;
       box-shadow: 0 0 0 2px #0284c7;
     }
-    .station-node.daily .node-day {
-      font-size: 9px;
-      font-weight: 700;
-      color: #475569;
-      margin-top: 6px;
-    }
+    .station-node.daily .node-day { font-size: 9px; font-weight: 700; color: #475569; margin-top: 6px; }
 
-    /* Milestone 10-day BIG YELLOW FLAG */
-    .station-node.milestone .flag-icon {
-      font-size: 20px;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
-      margin-bottom: 2px;
-    }
     .station-node.milestone .yellow-flag {
       width: 26px;
       height: 18px;
@@ -191,11 +155,7 @@
       color: #713f12;
       box-shadow: 0 2px 5px rgba(202, 138, 4, 0.35);
     }
-    .station-node.milestone .pole-stick {
-      width: 3px;
-      height: 22px;
-      background: #854d0e;
-    }
+    .station-node.milestone .pole-stick { width: 3px; height: 22px; background: #854d0e; }
     .station-node.milestone .node-dot {
       width: 18px;
       height: 18px;
@@ -203,18 +163,9 @@
       background: #facc15;
       border: 3px solid #ca8a04;
       margin-top: -1px;
-      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.4);
     }
-    .station-node.milestone.reached .node-dot {
-      background: #16a34a;
-      border-color: #facc15;
-    }
-    .station-node.milestone .node-day {
-      font-size: 11px;
-      font-weight: 800;
-      color: #854d0e;
-      margin-top: 5px;
-    }
+    .station-node.milestone.reached .node-dot { background: #16a34a; border-color: #facc15; }
+    .station-node.milestone .node-day { font-size: 11px; font-weight: 800; color: #854d0e; margin-top: 5px; }
     .station-node.milestone .station-name {
       font-size: 9px;
       font-weight: 700;
@@ -237,44 +188,15 @@
       transition: left 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
       pointer-events: none;
     }
-    .walker svg {
-      width: 36px;
-      height: 44px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-    }
-    /* Walking bounce & leg/arm swing */
-    .walker.walking svg {
-      animation: bodyBounce 0.35s infinite alternate ease-in-out;
-    }
-    .walker.walking .leg-left {
-      transform-origin: 18px 26px;
-      animation: legSwingA 0.35s infinite alternate ease-in-out;
-    }
-    .walker.walking .leg-right {
-      transform-origin: 18px 26px;
-      animation: legSwingB 0.35s infinite alternate ease-in-out;
-    }
-    .walker.walking .arm-left {
-      transform-origin: 18px 15px;
-      animation: legSwingB 0.35s infinite alternate ease-in-out;
-    }
-    .walker.walking .arm-right {
-      transform-origin: 18px 15px;
-      animation: legSwingA 0.35s infinite alternate ease-in-out;
-    }
-    @keyframes bodyBounce {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-4px); }
-    }
-    @keyframes legSwingA {
-      from { transform: rotate(-28deg); }
-      to { transform: rotate(28deg); }
-    }
-    @keyframes legSwingB {
-      from { transform: rotate(28deg); }
-      to { transform: rotate(-28deg); }
-    }
-    /* ===================================================== */
+    .walker svg { width: 36px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25)); }
+    .walker.walking svg { animation: bodyBounce 0.35s infinite alternate ease-in-out; }
+    .walker.walking .leg-left { transform-origin: 18px 26px; animation: legSwingA 0.35s infinite alternate ease-in-out; }
+    .walker.walking .leg-right { transform-origin: 18px 26px; animation: legSwingB 0.35s infinite alternate ease-in-out; }
+    .walker.walking .arm-left { transform-origin: 18px 15px; animation: legSwingB 0.35s infinite alternate ease-in-out; }
+    .walker.walking .arm-right { transform-origin: 18px 15px; animation: legSwingA 0.35s infinite alternate ease-in-out; }
+    @keyframes bodyBounce { from { transform: translateY(0px); } to { transform: translateY(-4px); } }
+    @keyframes legSwingA { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+    @keyframes legSwingB { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
 
     /* Lock & Done Banners */
     .lock-banner {
@@ -300,13 +222,7 @@
       margin-bottom: 12px;
       display: none;
     }
-    .done-banner small {
-      display: block;
-      font-weight: 500;
-      margin-top: 6px;
-      color: #14532d;
-      font-size: 12px;
-    }
+    .done-banner small { display: block; font-weight: 500; margin-top: 6px; color: #14532d; font-size: 12px; }
 
     /* Habits Checklist */
     .habit-item {
@@ -320,19 +236,9 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
-    .habit-item.locked {
-      opacity: 0.55;
-      cursor: not-allowed;
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-    }
+    .habit-item.locked { opacity: 0.55; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; }
     .habit-item span { font-weight: 600; font-size: 14px; }
-    .habit-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: #16a34a;
-      cursor: pointer;
-    }
+    .habit-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: #16a34a; cursor: pointer; }
     .habit-item input[type="checkbox"]:disabled { cursor: not-allowed; }
 
     textarea {
@@ -359,10 +265,7 @@
       cursor: pointer;
       transition: background 0.25s ease;
     }
-    .btn-save:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
+    .btn-save:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-save.btn-done {
       background: #16a34a !important;
       color: #ffffff !important;
@@ -381,24 +284,14 @@
     }
 
     /* 90-Day Grid */
-    .legend {
-      display: flex;
-      gap: 12px;
-      font-size: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    .legend { display: flex; gap: 12px; font-size: 12px; margin-bottom: 10px; flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
     .dot.green { background: #16a34a; }
     .dot.orange { background: #f97316; }
     .dot.white { background: #ffffff; border: 1px solid #94a3b8; }
 
-    .day-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-    }
+    .day-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
     .day-btn {
       height: 36px;
       border-radius: 8px;
@@ -412,59 +305,19 @@
       transition: transform 0.1s;
     }
     .day-btn:active { transform: scale(0.94); }
-
-    .day-completed {
-      background-color: #16a34a !important;
-      color: #ffffff !important;
-      border-color: #15803d !important;
-    }
-    .day-pending {
-      background-color: #f97316 !important;
-      color: #ffffff !important;
-      border-color: #ea580c !important;
-    }
-    .day-missed {
-      background-color: #ffffff !important;
-      color: #334155 !important;
-      border-color: #94a3b8 !important;
-    }
-    .day-selected {
-      outline: 3px solid #0f172a;
-      outline-offset: 1px;
-    }
+    .day-completed { background-color: #16a34a !important; color: #ffffff !important; border-color: #15803d !important; }
+    .day-pending { background-color: #f97316 !important; color: #ffffff !important; border-color: #ea580c !important; }
+    .day-missed { background-color: #ffffff !important; color: #334155 !important; border-color: #94a3b8 !important; }
+    .day-selected { outline: 3px solid #0f172a; outline-offset: 1px; }
 
     /* Weekly Progression */
     .week-row { margin-bottom: 10px; }
-    .week-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .progress-bg {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: #16a34a;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+    .week-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .progress-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #16a34a; width: 0%; transition: width 0.3s ease; }
 
-    /* Celebration Overlay & Confetti */
-    #confettiCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 999;
-    }
+    /* Celebration */
+    #confettiCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 999; }
     #celebrationBanner {
       position: fixed;
       top: 50%;
@@ -475,17 +328,14 @@
       padding: 24px 28px;
       border-radius: 20px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
       z-index: 1000;
       opacity: 0;
       pointer-events: none;
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       max-width: 90%;
     }
-    #celebrationBanner.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
+    #celebrationBanner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     #celebrationBanner h2 { margin: 0 0 6px; font-size: 24px; }
     #celebrationBanner p { margin: 0; font-size: 14px; opacity: 0.95; }
   </style>
@@ -498,7 +348,6 @@
   </div>
 
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <div>
         <h1>Brahmacharya<br>&amp; Habit Mastery</h1>
@@ -520,7 +369,6 @@
       </div>
     </div>
 
-    <!-- 0-90 Days Scrollable Station Map -->
     <div class="card journey-card" id="journeyCard" onclick="replayWalkAnimation()">
       <div class="card-header" style="margin-bottom:4px;">
         <h2 class="card-title">0 → 90 Days Station Map</h2>
@@ -531,21 +379,13 @@
           <div class="track-line-bg" id="trackLineBg"></div>
           <div class="track-line-progress" id="trackLineProgress"></div>
           <div id="stationNodes"></div>
-
-          <!-- Walking Human Character -->
           <div class="walker" id="walkerCharacter">
             <svg viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Head -->
               <circle cx="18" cy="8" r="5" fill="#0f172a"/>
-              <!-- Back Arm -->
               <line class="arm-left" x1="18" y1="15" x2="11" y2="23" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- Torso -->
               <line x1="18" y1="13" x2="18" y2="26" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- Front Arm -->
               <line class="arm-right" x1="18" y1="15" x2="25" y2="22" stroke="#0ea5b7" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- Back Leg -->
               <line class="leg-left" x1="18" y1="26" x2="12" y2="39" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Front Leg -->
               <line class="leg-right" x1="18" y1="26" x2="24" y2="39" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
           </div>
@@ -553,7 +393,6 @@
       </div>
     </div>
 
-    <!-- Current Day Editor -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title" id="selectedDayTitle">Day 1</h2>
@@ -580,7 +419,6 @@
           <span>No Nail Biting</span>
           <input type="checkbox" id="chkNoNailBiting">
         </label>
-
         <textarea id="txtReflection" placeholder="Reflections of the day..."></textarea>
       </div>
 
@@ -589,7 +427,6 @@
       </div>
     </div>
 
-    <!-- Select Day Grid -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Select Day (1–90)</h2>
@@ -603,7 +440,6 @@
       <div class="day-grid" id="dayGrid"></div>
     </div>
 
-    <!-- Weekly Progression -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Weekly Progression</h2>
@@ -613,26 +449,16 @@
   </div>
 
   <script>
-    // Replace with your deployed Google Apps Script Web App URL
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec";
-
-    // Challenge Day 1 date (YYYY-MM-DD)
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QIN4AvakSDPx5QnyBGI4RbbAi4zzZnes2hjUqO8Fq/exec";
     const CHALLENGE_START_DATE = "2026-12-28";
 
-    const STEP_GAP = 42; // Horizontal spacing between each day flag (px)
+    const STEP_GAP = 42;
     const TRACK_START_PAD = 34;
 
     const MILESTONES = {
-      0: "Start",
-      10: "First Spark",
-      20: "Momentum",
-      30: "Iron Will",
-      40: "Focused Mind",
-      50: "Halfway Hero",
-      60: "Unstoppable",
-      70: "Discipline Pro",
-      80: "Legend Mode",
-      90: "Mastery!"
+      0: "Start", 10: "First Spark", 20: "Momentum", 30: "Iron Will",
+      40: "Focused Mind", 50: "Halfway Hero", 60: "Unstoppable",
+      70: "Discipline Pro", 80: "Legend Mode", 90: "Mastery!"
     };
 
     let allData = [];
@@ -679,11 +505,8 @@
     function getCurrentCompletedDaysCount() {
       let count = 0;
       for (let i = 1; i <= 90; i++) {
-        if (countCompletedHabits(getDayRecord(i)) === 4) {
-          count++;
-        } else {
-          break;
-        }
+        if (countCompletedHabits(getDayRecord(i)) === 4) count++;
+        else break;
       }
       return count;
     }
@@ -738,23 +561,17 @@
       const walker = document.getElementById("walkerCharacter");
       const progress = document.getElementById("trackLineProgress");
       const scrollBox = document.getElementById("journeyScroll");
-
       const targetX = TRACK_START_PAD + currentWalkTargetDay * STEP_GAP;
 
       if (walkTimer) clearTimeout(walkTimer);
 
       if (fromZero) {
-        // Snap to Day 0 without transition first
         walker.style.transition = "none";
         progress.style.transition = "none";
         walker.style.left = TRACK_START_PAD + "px";
         progress.style.width = "0px";
         scrollBox.scrollLeft = 0;
-
-        // Force reflow
         void walker.offsetWidth;
-
-        // Re-enable smooth walking transition
         walker.style.transition = "left 1.4s cubic-bezier(0.25, 0.8, 0.25, 1)";
         progress.style.transition = "width 1.4s cubic-bezier(0.25, 0.8, 0.25, 1)";
       }
@@ -763,7 +580,6 @@
       walker.style.left = targetX + "px";
       progress.style.width = (currentWalkTargetDay * STEP_GAP) + "px";
 
-      // Center scroll view on the target station
       const centerScroll = Math.max(0, targetX - scrollBox.clientWidth / 2);
       scrollBox.scrollTo({ left: centerScroll, behavior: "smooth" });
 
@@ -773,18 +589,11 @@
     }
 
     function replayWalkAnimation() {
-      const target = getCurrentCompletedDaysCount();
-      walkToDay(target, true);
+      walkToDay(getCurrentCompletedDaysCount(), true);
     }
 
-    async function loadData() {
+    async function loadData(autoSelectNext = true) {
       allData = buildEmptyData();
-      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-        document.getElementById("syncStatus").textContent = "Set Web App URL";
-        renderAll(true);
-        return;
-      }
-
       try {
         document.getElementById("syncStatus").textContent = "Syncing...";
         const res = await fetch(WEB_APP_URL + "?t=" + Date.now());
@@ -796,28 +605,24 @@
             isSaved: Boolean(item.isSaved || item.updatedAt || item.status === "Successful" || item.status === "Unsuccessful")
           }));
           document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
-        } else {
-          document.getElementById("saveMessage").textContent = "Invalid server response";
+
+          if (autoSelectNext) {
+            const nextOpen = allData.find(d => !d.isSaved && isDayUnlocked(d.day));
+            if (nextOpen) selectedDay = nextOpen.day;
+          }
         }
       } catch (err) {
         document.getElementById("saveMessage").textContent = "Error: " + err.message;
       }
-      renderAll(true);
+      renderAll(autoSelectNext);
     }
 
     function getDayRecord(dayNum) {
       const idx = allData.findIndex(d => Number(d.day) === Number(dayNum));
       if (idx !== -1) return allData[idx];
       return {
-        day: dayNum,
-        brahmacharya: false,
-        earlySleep: false,
-        earlyWake: false,
-        noNailBiting: false,
-        reflection: "",
-        updatedAt: "",
-        status: "Pending",
-        isSaved: false
+        day: dayNum, brahmacharya: false, earlySleep: false, earlyWake: false,
+        noNailBiting: false, reflection: "", updatedAt: "", status: "Pending", isSaved: false
       };
     }
 
@@ -832,11 +637,7 @@
       const unlocked = isDayUnlocked(selectedDay);
       const unlockDate = getUnlockTime(selectedDay);
       const nextDayUnlock = getUnlockTime(selectedDay + 1);
-      const nextFormatted = nextDayUnlock.toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      });
+      const nextFormatted = nextDayUnlock.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
       document.getElementById("selectedDayTitle").textContent = "Day " + selectedDay;
       document.getElementById("chkBrahmacharya").checked = Boolean(rec.brahmacharya);
@@ -873,11 +674,7 @@
       doneBanner.style.display = "none";
 
       if (!unlocked) {
-        const formatted = unlockDate.toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "short",
-          year: "numeric"
-        });
+        const formatted = unlockDate.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
         lockBanner.style.display = "block";
         lockBanner.textContent = "🔒 Locked (1-day delay rule): Unlocks on " + formatted + " at 10:00 AM.";
         ids.forEach(id => document.getElementById(id).disabled = true);
@@ -898,7 +695,6 @@
     function renderGrid() {
       const grid = document.getElementById("dayGrid");
       grid.innerHTML = "";
-
       for (let i = 1; i <= 90; i++) {
         const rec = getDayRecord(i);
         const doneCount = countCompletedHabits(rec);
@@ -907,18 +703,11 @@
         btn.className = "day-btn";
         btn.textContent = i;
 
-        if (doneCount === 4) {
-          btn.classList.add("day-completed");
-        } else if (doneCount === 0 && !rec.reflection && !rec.isSaved) {
-          btn.classList.add("day-pending");
-        } else {
-          btn.classList.add("day-missed");
-        }
+        if (doneCount === 4) btn.classList.add("day-completed");
+        else if (doneCount === 0 && !rec.reflection && !rec.isSaved) btn.classList.add("day-pending");
+        else btn.classList.add("day-missed");
 
-        if (i === selectedDay) {
-          btn.classList.add("day-selected");
-        }
-
+        if (i === selectedDay) btn.classList.add("day-selected");
         btn.onclick = () => selectDay(i);
         grid.appendChild(btn);
       }
@@ -927,38 +716,24 @@
     function renderStatsAndWeeks() {
       let totalHabitsDone = 0;
       const streak = getCurrentCompletedDaysCount();
+      for (let i = 1; i <= 90; i++) totalHabitsDone += countCompletedHabits(getDayRecord(i));
 
-      for (let i = 1; i <= 90; i++) {
-        totalHabitsDone += countCompletedHabits(getDayRecord(i));
-      }
-
-      const completionPct = Math.round((totalHabitsDone / (90 * 4)) * 100);
       document.getElementById("streakVal").textContent = streak + " Days";
-      document.getElementById("completionVal").textContent = completionPct + "%";
+      document.getElementById("completionVal").textContent = Math.round((totalHabitsDone / 360) * 100) + "%";
 
       const weekly = document.getElementById("weeklyContainer");
       weekly.innerHTML = "";
       for (let w = 0; w < 13; w++) {
         const start = w * 7 + 1;
         const end = Math.min((w + 1) * 7, 90);
-        const daysInWeek = end - start + 1;
         let doneInWeek = 0;
-
-        for (let d = start; d <= end; d++) {
-          doneInWeek += countCompletedHabits(getDayRecord(d));
-        }
-
-        const pct = Math.round((doneInWeek / (daysInWeek * 4)) * 100);
+        for (let d = start; d <= end; d++) doneInWeek += countCompletedHabits(getDayRecord(d));
+        const pct = Math.round((doneInWeek / ((end - start + 1) * 4)) * 100);
         const row = document.createElement("div");
         row.className = "week-row";
         row.innerHTML = `
-          <div class="week-label">
-            <span>Week ${w + 1} (Day ${start}–${end})</span>
-            <span>${pct}%</span>
-          </div>
-          <div class="progress-bg">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
+          <div class="week-label"><span>Week ${w + 1} (Day ${start}–${end})</span><span>${pct}%</span></div>
+          <div class="progress-bg"><div class="progress-fill" style="width:${pct}%"></div></div>
         `;
         weekly.appendChild(row);
       }
@@ -974,8 +749,7 @@
 
     function triggerCelebration(dayNum) {
       const banner = document.getElementById("celebrationBanner");
-      document.getElementById("celebrationText").textContent =
-        "Day " + dayNum + " conquered! All 4 habits completed.";
+      document.getElementById("celebrationText").textContent = "Day " + dayNum + " conquered! All 4 habits completed.";
       banner.classList.add("show");
       setTimeout(() => banner.classList.remove("show"), 3200);
 
@@ -983,43 +757,25 @@
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-
       const colors = ["#16a34a", "#0ea5b7", "#f59e0b", "#ef4444", "#8b5cf6", "#3b82f6"];
-      const particles = [];
-      for (let i = 0; i < 120; i++) {
-        particles.push({
-          x: canvas.width / 2,
-          y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 18,
-          vy: (Math.random() - 0.7) * 18,
-          size: Math.random() * 8 + 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 12,
-          alpha: 1
-        });
-      }
+      const particles = Array.from({ length: 120 }, () => ({
+        x: canvas.width / 2, y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.7) * 18,
+        size: Math.random() * 8 + 5, color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 12, alpha: 1
+      }));
 
       let frame = 0;
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.35;
-          p.rotation += p.rotSpeed;
-          p.alpha -= 0.012;
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(p.alpha, 0);
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rotation * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rotation += p.rotSpeed; p.alpha -= 0.012;
+          ctx.save(); ctx.globalAlpha = Math.max(p.alpha, 0);
+          ctx.translate(p.x, p.y); ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
           ctx.restore();
         });
-        frame++;
-        if (frame < 95) requestAnimationFrame(animate);
+        if (++frame < 95) requestAnimationFrame(animate);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       animate();
@@ -1047,20 +803,11 @@
       if (idx !== -1) allData[idx] = payload;
       else allData.push(payload);
 
-      // Walk smoothly 1 step forward (not from zero)
       renderAll(false);
-
-      if (doneCount === 4) {
-        triggerCelebration(selectedDay);
-      }
+      if (doneCount === 4) triggerCelebration(selectedDay);
 
       const msgEl = document.getElementById("saveMessage");
-      msgEl.textContent = "Saving...";
-
-      if (WEB_APP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-        msgEl.textContent = "Saved locally (set Web App URL)";
-        return;
-      }
+      msgEl.textContent = "Saving to Sheet...";
 
       try {
         await fetch(WEB_APP_URL, {
@@ -1077,33 +824,24 @@
     }
 
     async function resetAllTestData() {
-      const ok = confirm("Are you sure you want to delete all saved data and reset all 90 days?");
+      const ok = confirm("Kya aap sabhi 90 din ka data Google Sheet se bhi permanently reset karna chahte hain?");
       if (!ok) return;
 
-      allData = buildEmptyData();
-      renderAll(true);
-      document.getElementById("saveMessage").textContent = "Resetting...";
-
-      if (WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycby6gIZYBk5AqtAGu1jv8sMi5e0QlN4AvakSDPx5QnyBGI4RbbAi4zzZnos2hjUqO8fq/exec")) {
-        document.getElementById("saveMessage").textContent = "Reset locally";
-        return;
-      }
+      const msgEl = document.getElementById("saveMessage");
+      msgEl.textContent = "Resetting Sheet...";
+      document.getElementById("syncStatus").textContent = "Resetting...";
 
       try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "reset" })
-        });
-        document.getElementById("saveMessage").textContent = "All data reset ✓";
-        document.getElementById("syncStatus").textContent = "Live Sync • " + new Date().toLocaleTimeString();
+        await fetch(WEB_APP_URL + "?action=reset&t=" + Date.now());
+        selectedDay = 1;
+        await loadData(false);
+        msgEl.textContent = "All data reset ✓";
       } catch (err) {
-        document.getElementById("saveMessage").textContent = "Reset failed: " + err.message;
+        msgEl.textContent = "Reset failed: " + err.message;
       }
     }
 
-    loadData();
+    loadData(true);
   </script>
 </body>
 </html>
